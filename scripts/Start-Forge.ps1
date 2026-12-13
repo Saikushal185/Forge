@@ -1,5 +1,6 @@
 $ErrorActionPreference = 'Stop'
-Set-Location -LiteralPath $PSScriptRoot
+$forgeRoot = Split-Path -Parent $PSScriptRoot
+Set-Location -LiteralPath $forgeRoot
 $forgeHome = Join-Path $env:LOCALAPPDATA 'Forge'
 New-Item -ItemType Directory -Force -Path $forgeHome | Out-Null
 $uri = 'http://127.0.0.1:8090'
@@ -10,7 +11,7 @@ function Test-ForgeReady {
     } catch { return $false }
 }
 if (-not (Test-ForgeReady)) {
-    $process = Start-Process -FilePath "$PSScriptRoot\.venv\Scripts\python.exe" -ArgumentList 'deploy.py' -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput "$forgeHome\forge-out.log" -RedirectStandardError "$forgeHome\forge-err.log"
+    $process = Start-Process -FilePath "$forgeRoot\.venv\Scripts\python.exe" -ArgumentList '-m backend.deploy' -WorkingDirectory $forgeRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput "$forgeHome\forge-out.log" -RedirectStandardError "$forgeHome\forge-err.log"
     for ($i = 0; $i -lt 60; $i++) {
         if (Test-ForgeReady) { break }
         if ($process.HasExited) { break }

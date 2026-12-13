@@ -1,6 +1,6 @@
 # Should the factory pay to expedite a shipment?
 
-[Forge](../README.md) · [Watch the demo](https://saikushal185.github.io/Forge/) · [Architecture](architecture.md)
+[Forge](../README.md) · [Watch the demo](https://github.com/Saikushal185/Forge#readme) · [Architecture](architecture.md)
 
 **A five-day delay stopped production at a simulated bicycle factory.** The planner had to decide whether to spend $350 on expedited shipping, change the production queue, buy from a second supplier or wait. The most useful result was how little separated the two leading choices.
 
@@ -30,7 +30,7 @@ I modeled the decision at the start of January 7. A scheduler processes whole or
 | Remaining late order-days if waiting | 88 | 164 | 278 | 620 |
 | Remaining late order-days if resequencing | 76 | 152 | 266 | 608 |
 
-The penalty was $5 per future late order-day, resequencing cost $50 and expediting cost $350. The model excludes the three order-days already incurred. This explains why the [impact report](../impact_validation.json) shows 167 additional days over the whole run while the five-day wait replay has 164 remaining.
+The penalty was $5 per future late order-day, resequencing cost $50 and expediting cost $350. The model excludes the three order-days already incurred. This explains why the [impact report](../reports/impact_validation.json) shows 167 additional days over the whole run while the five-day wait replay has 164 remaining.
 
 ![Strategy ranking with estimated costs and editable assumptions](media/recovery.png)
 
@@ -53,7 +53,7 @@ Resequencing finished 11 orders sooner and no orders later. All 38 were still la
 
 The combination saved $40 against waiting in this replay. It also minimized worst-case cost across the four scenarios. Its expected cost was higher because the $350 expedite fee applies even when the shipment arrives early. The choice depends on what loss the planner wants to minimize.
 
-[Inspect the eight execution records](../execution_validation.json) · [Review the test audit trail](media/audit.png)
+[Inspect the eight execution records](../reports/execution_validation.json) · [Review the test audit trail](media/audit.png)
 
 ## A failure I would show in an interview
 
@@ -64,7 +64,7 @@ The forecast uses cumulative material requirements. The simulator consumes inven
 | Four runs with correct supplier dates | 188 / 188 | Both schedulers agreed on the remaining orders |
 | Three-day claim, five-day actual delay | 12 / 50 | The forecast understated lateness by 76 order-days |
 
-In the second experiment, the predicted set of newly late orders was still correct. A dashboard measuring only that set would have missed the error. That is why the [evaluator](../validate_impact.py) checks exact dates, daily output and cumulative lateness separately.
+In the second experiment, the predicted set of newly late orders was still correct. A dashboard measuring only that set would have missed the error. That is why the [evaluator](../scripts/validate_impact.py) checks exact dates, daily output and cumulative lateness separately.
 
 ## Before a real pilot
 

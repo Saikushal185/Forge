@@ -11,8 +11,8 @@ from psycopg.types.json import Jsonb
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from investigate import parse, decide
-from local_pg import dsn
+from backend.investigate import parse, decide
+from backend.local_pg import dsn
 
 
 def connect():

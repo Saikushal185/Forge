@@ -10,11 +10,11 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-import erp, forge_api, agent_api, impact_api, recovery_api, approval_api
-import local_pg
+from backend import erp, forge_api, agent_api, impact_api, recovery_api, approval_api
+from backend import local_pg
 
 PORT = int(os.getenv("FORGE_PORT", "8090"))
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 services = dict(erp=erp,graph=forge_api,agent=agent_api,impact=impact_api,
                 recovery=recovery_api,approval=approval_api)
 

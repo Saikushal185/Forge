@@ -3,7 +3,7 @@ from datetime import date
 from uuid import uuid4
 
 from fastapi import HTTPException
-from simulate import tick, START, PROMISED, PEDAL, day
+from backend.simulate import tick, START, PROMISED, PEDAL, day
 
 
 COPY = {

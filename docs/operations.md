@@ -7,10 +7,10 @@ Investigate a supplier delay, trace its effects on customer orders and compare r
 Open [Forge on this PC](http://127.0.0.1:8090/) or [the approval queue](http://127.0.0.1:8090/#approvals). The private runtime serves the compiled dashboard and all six APIs from one loopback listener. The development servers below are optional. After a reboot, run the following from the Forge directory.
 
 ```powershell
-.\Start-Forge.ps1
+.\scripts\Start-Forge.ps1
 ```
 
-Use `.\Stop-Forge.ps1` to stop this deployment. PostgreSQL remains running. The launcher does not install a login task or Windows service. Logs are under %LOCALAPPDATA%\Forge. For a new installation complete Phase 2 setup, install Node 24, run `npm.cmd ci --prefix dashboard` and `npm.cmd run build --prefix dashboard` before starting. Rebuild after frontend changes and restart after Python changes. The runtime uses ports 8090 and 55432. Do not expose the loopback services to other machines.
+Use `.\scripts\Stop-Forge.ps1` to stop this deployment. PostgreSQL remains running. The launcher does not install a login task or Windows service. Logs are under %LOCALAPPDATA%\Forge. For a new installation complete Phase 2 setup, install Node 24, run `npm.cmd ci --prefix dashboard` and `npm.cmd run build --prefix dashboard` before starting. Rebuild after frontend changes and restart after Python changes. The runtime uses ports 8090 and 55432. Do not expose the loopback services to other machines.
 
 ### Review and execute
 
@@ -24,16 +24,16 @@ Decisions and audit events are append-only under application operation. PostgreS
 
 ### Reproducing the outcome tests
 
-Run `.\.venv\Scripts\python.exe integration_approval.py` and `.\.venv\Scripts\python.exe test_approval_ui.py`. Each creates and drops a disposable PostgreSQL database and generates its own test key. The Chrome test also starts an isolated runtime. Tests require local database creation privileges. Neither script approves a live request.
+Run `.\.venv\Scripts\python.exe -m tests.integration_approval` and `.\.venv\Scripts\python.exe -m tests.test_approval_ui`. Each creates and drops a disposable PostgreSQL database and generates its own test key. The Chrome test also starts an isolated runtime. Tests require local database creation privileges. Neither script approves a live request.
 
-The [measured results](../execution_validation.json) and [Chrome test screenshot](media/audit.png) come from automated runs with seed 42, a five-day delay, a day-three decision and a $5 penalty. Waiting costs $820, resequencing $810, and expediting with resequencing $780. These are realized simulation costs for that single arrival date. Phase 6 ranks by weighted costs across several dates. The test also covers a supplier reporting five days but delivering seventeen days late.
+The [measured results](../reports/execution_validation.json) and [Chrome test screenshot](media/audit.png) come from automated runs with seed 42, a five-day delay, a day-three decision and a $5 penalty. Waiting costs $820, resequencing $810, and expediting with resequencing $780. These are realized simulation costs for that single arrival date. Phase 6 ranks by weighted costs across several dates. The test also covers a supplier reporting five days but delivering seventeen days late.
 
 ## Phase 7 | Interactive operations dashboard
 
 On the configured Windows workstation, run this from the Forge directory.
 
 ```powershell
-.\.venv\Scripts\python.exe start_dashboard.py
+.\.venv\Scripts\python.exe -m scripts.start_dashboard
 ```
 
 Open [Forge development mode](http://127.0.0.1:5173/). The launcher checks the isolated PostgreSQL instance, six local APIs on ports 8042–8047 and Vite on port 5173. Ctrl+C stops only the application processes it started. PostgreSQL stays running. Use the Phase 2 instructions below to stop the local cluster. Use local, synthetic data only.
@@ -60,7 +60,7 @@ From dashboard, `npm.cmd run build` creates the production bundle and `npm.cmd t
 The [recovery API](http://127.0.0.1:8046/docs) compares decisions from a saved impact prediction and its original graph version. Start Phase 3 and Phase 5 to read an existing prediction. For a new prediction follow the Phase 2–5 demo below. In another PowerShell window run
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn recovery_api:app --host 127.0.0.1 --port 8046
+.\.venv\Scripts\python.exe -m uvicorn backend.recovery_api:app --host 127.0.0.1 --port 8046
 ```
 
 From the Phase 5 shell with $prediction set, run
@@ -98,7 +98,7 @@ The default arrival offsets are −2, 0, +3 and +12 days from the reported ETA, 
 
 ### Demo results
 
-The [saved comparison](../recovery_example.json) uses the day-three snapshot, 38 open orders and 134 uncovered pedal units. The alternate supplier can deliver an estimated January 22 at $4,018.66 for 134 units. It beats the original receipt by one day only in the January 23 case. Resequencing moves 11 orders earlier and none later in each scenario, although all 38 still miss their deadlines.
+The [saved comparison](../reports/recovery_example.json) uses the day-three snapshot, 38 open orders and 134 uncovered pedal units. The alternate supplier can deliver an estimated January 22 at $4,018.66 for 134 units. It beats the original receipt by one day only in the January 23 case. Resequencing moves 11 orders earlier and none later in each scenario, although all 38 still miss their deadlines.
 
 | Strategy | Expected future late order-days | Expected cost | Worst cost |
 | --- | ---: | ---: | ---: |
@@ -110,7 +110,7 @@ The [saved comparison](../recovery_example.json) uses the day-three snapshot, 38
 
 The expected-cost winner saves $10 over waiting. The $8 gap to expedited resequencing is sensitive to the assumed penalty and rush fee. At $2.50 per order-day waiting wins. At $10 expedited resequencing wins. Confirm actual commercial terms before acting.
 
-Run `.\.venv\Scripts\python.exe -m unittest -v integration_recovery` with PostgreSQL running. The tests exercise the full chain on disposable records, compare waiting against 16 simulator runs and check inventory and capacity for every demo schedule. Intervention benefits are modeled estimates. The base simulator executes the wait policy. Phase 8 tests the other strategies on isolated factory copies.
+Run `.\.venv\Scripts\python.exe -m unittest -v tests.integration_recovery` with PostgreSQL running. The tests exercise the full chain on disposable records, compare waiting against 16 simulator runs and check inventory and capacity for every demo schedule. Intervention benefits are modeled estimates. The base simulator executes the wait policy. Phase 8 tests the other strategies on isolated factory copies.
 
 Set FORGE_IMPACT_API and FORGE_ONTOLOGY_URL to change upstream services. FORGE_RECOVERY_URL optionally selects a separate PostgreSQL database. Default storage is forge_recovery.evaluations. These local services have no authentication.
 
@@ -119,7 +119,7 @@ Set FORGE_IMPACT_API and FORGE_ONTOLOGY_URL to change upstream services. FORGE_R
 Run the ERP, ontology and investigation services as described below. Start the [impact API](http://127.0.0.1:8045/docs) in a separate PowerShell window.
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn impact_api:app --host 127.0.0.1 --port 8045
+.\.venv\Scripts\python.exe -m uvicorn backend.impact_api:app --host 127.0.0.1 --port 8045
 ```
 
 After running the Phase 4 demo, use the same shell containing $run and $agent. The POST saves an immutable projection and returns all order and daily results. Repeating a request for the same investigation and penalty returns the same prediction.
@@ -134,7 +134,7 @@ $prediction.orders | Where-Object newly_late | Format-Table
 $prediction.daily | Format-Table
 Invoke-RestMethod "$impact/predictions"
 Invoke-RestMethod "http://127.0.0.1:8045/predictions/$($prediction.id)"
-.\.venv\Scripts\python.exe validate_impact.py $prediction.id --seed 42 --actual-delay 5
+.\.venv\Scripts\python.exe -m scripts.validate_impact $prediction.id --seed 42 --actual-delay 5
 ```
 
 ### How the forecast works
@@ -152,7 +152,7 @@ The engine constructs two schedules from opening balances, product requirements 
 
 Only the evaluator imports the simulator. It loads a saved prediction first, then generates independent reference files in a temporary directory using the supplied seed and actual delay. It compares order IDs, deadlines, both completion dates, slippage, new lateness, extra days, daily output, blocked dates and summary counts. A mismatch yields a nonzero exit code. The evaluator requires the correct seed and actual delay for the run.
 
-Run `.\.venv\Scripts\python.exe integration_impact.py` with PostgreSQL running to reproduce the HTTP integration tests. They create temporary runs, verify repeat requests and clean up their own database rows. The [validation report](../impact_validation.json) records the following five cases. A separate test checks seed 0, where five orders miss their deadlines even without disruption.
+Run `.\.venv\Scripts\python.exe -m tests.integration_impact` with PostgreSQL running to reproduce the HTTP integration tests. They create temporary runs, verify repeat requests and clean up their own database rows. The [validation report](../reports/impact_validation.json) records the following five cases. A separate test checks seed 0, where five orders miss their deadlines even without disruption.
 
 | Seed | Days observed | Reported / actual delay | Exact remaining dates | Actual newly late | Actual extra order-days |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -171,13 +171,13 @@ Start the Phase 2 ERP and Phase 3 ontology first. In a separate PowerShell windo
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
 & $py -m pip install -r requirements.txt
-& $py -m uvicorn agent_api:app --host 127.0.0.1 --port 8044
+& $py -m uvicorn backend.agent_api:app --host 127.0.0.1 --port 8044
 ```
 
 Open [Agent API docs](http://127.0.0.1:8044/docs). For a fresh demo, run the following in another window. Use the matching seed and delay for both the email and ERP.
 
 ```powershell
-.\.venv\Scripts\python.exe simulate.py --seed 42 --delay 5
+.\.venv\Scripts\python.exe -m backend.simulate --seed 42 --delay 5
 $erp = 'http://127.0.0.1:8042/runs'
 $run = Invoke-RestMethod $erp -Method Post -ContentType application/json -Body '{"seed":42,"delay":5}'
 Invoke-RestMethod "$erp/$($run.id)/advance" -Method Post -ContentType application/json -Body '{"expected_elapsed":0,"days":3}'
@@ -197,14 +197,14 @@ Use the simulator format with one PO, one explicit quantity, the exact component
 
 PostgreSQL stores evidence quotes, sender, subject, normalized email hash, ERP facts and verdict in forge_agent.reports. Repeated normalized mail on the same run and day reuses a report. A new snapshot permits reassessment. Historical incidents group reports by run, PO and revised date and do not auto-close. The API is local and unauthenticated. Use synthetic messages only. FORGE_AGENT_URL optionally selects a separate PostgreSQL database and FORGE_ONTOLOGY_URL sets the graph service address.
 
-Run the complete suite with PostgreSQL up using `.\.venv\Scripts\python.exe -m unittest -v integration_agent test_simulate integration_erp integration_graph`.
+Run the complete suite with PostgreSQL up using `.\.venv\Scripts\python.exe -m unittest -v tests.integration_agent tests.test_simulate tests.integration_erp tests.integration_graph`.
 
 ## Phase 3 | Forge integration and business ontology
 
 Start PostgreSQL and the ERP using Phase 2 below. In a second PowerShell window from Forge run
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn forge_api:app --host 127.0.0.1 --port 8043
+.\.venv\Scripts\python.exe -m uvicorn backend.forge_api:app --host 127.0.0.1 --port 8043
 ```
 
 Open [Forge API docs](http://127.0.0.1:8043/docs). In another window select an existing run from the ERP and import it. This reads the ERP without advancing its clock.
@@ -247,7 +247,7 @@ Forge requests seven ERP resources over HTTP and compares the run status before 
 
 The local default uses the same PostgreSQL database in a separate forge_graph schema. This is logical separation with shared credentials. Set FORGE_GRAPH_URL for independent storage and FORGE_ERP_URL for another ERP base URL. Keep both services local. Sync is explicit and snapshots are retained indefinitely. This full-snapshot approach is intended for the small mock plant.
 
-Run all tests with PostgreSQL up using `.\.venv\Scripts\python.exe -m unittest -v test_simulate integration_erp integration_graph`. The HTTP tests run the apps in-process with disposable runs.
+Run all tests with PostgreSQL up using `.\.venv\Scripts\python.exe -m unittest -v tests.test_simulate tests.integration_erp tests.integration_graph`. The HTTP tests run the apps in-process with disposable runs.
 
 ## Phase 2 | Local PostgreSQL ERP
 
@@ -258,18 +258,18 @@ From Forge in PowerShell, install once (already done on this machine).
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe adventureworks.py
+.\.venv\Scripts\python.exe -m backend.adventureworks
 ```
 
 To start or resume locally, run
 
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
-& $py local_pg.py
-& $py -m uvicorn erp:app --host 127.0.0.1 --port 8042
+& $py -m backend.local_pg
+& $py -m uvicorn backend.erp:app --host 127.0.0.1 --port 8042
 ```
 
-Open [Swagger UI](http://127.0.0.1:8042/docs). Stop Uvicorn with Ctrl+C and stop the isolated database with `python local_pg.py stop`. Data survives both stops.
+Open [Swagger UI](http://127.0.0.1:8042/docs). Stop Uvicorn with Ctrl+C and stop the isolated database with `python -m backend.local_pg stop`. Data survives both stops.
 
 The Windows helper uses PostgreSQL 18 binaries (override with PG_BIN), a separate cluster on loopback port 55432 and a generated password file under %LOCALAPPDATA%\Forge\postgres. Keep that directory private. Alternatively skip the helper and set FORGE_DATABASE_URL to a dedicated PostgreSQL development database with schema creation privileges. Startup creates tables in the forge schema. This unauthenticated mock is for local development only.
 
@@ -292,19 +292,19 @@ On January 6 the PO is still open, part 935 blocks production and three orders a
 
 GET /runs lists saved runs. GET /runs/{id} reports elapsed days and the next date. Append inventory, orders, purchase-orders, suppliers, bom, movements or production for the corresponding records. An empty completed or received date means the record is open. Movements use positive opening and receipt quantities and negative consumption per sales order.
 
-Each advance locks one run and commits its entire batch atomically. Use the latest elapsed value as expected_elapsed. HTTP 409 indicates a stale request or completed run. Read the current status before retrying. The single PO is simulator-controlled. There are no manual edits or approval endpoints yet. The supplier message stays in the CSV simulator's customer folder. Run `python simulate.py --seed 42 --delay 5` for the matching inbox and offline evaluation.
+Each advance locks one run and commits its entire batch atomically. Use the latest elapsed value as expected_elapsed. HTTP 409 indicates a stale request or completed run. Read the current status before retrying. The single PO is simulator-controlled. There are no manual edits or approval endpoints yet. The supplier message stays in the CSV simulator's customer folder. Run `python -m backend.simulate --seed 42 --delay 5` for the matching inbox and offline evaluation.
 
-Run all tests with PostgreSQL running using `.\.venv\Scripts\python.exe -m unittest -v test_simulate integration_erp`. Integration tests create and clean up their own runs.
+Run all tests with PostgreSQL running using `.\.venv\Scripts\python.exe -m unittest -v tests.test_simulate tests.integration_erp`. Integration tests create and clean up their own runs.
 
 ## Phase 1 | Standalone CSV simulator
 
 Python 3.11+ with the standard library. From this folder run
 
 ```powershell
-python adventureworks.py
-python simulate.py
+python -m backend.adventureworks
+python -m backend.simulate
 python -m unittest -v
-python simulate.py --seed 42 --delay 2
+python -m backend.simulate --seed 42 --delay 2
 ```
 
 The first command downloads the [Microsoft AdventureWorks OLTP ZIP](https://github.com/microsoft/sql-server-samples/releases/download/adventureworks/AdventureWorks-oltp-install-script.zip) if missing and checks its SHA-256. The simulator reads the tab-delimited tables inside the archive directly. No SQL Server installation required.

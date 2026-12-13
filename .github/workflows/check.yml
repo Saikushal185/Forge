@@ -29,8 +29,8 @@ jobs:
           cache: npm
           cache-dependency-path: dashboard/package-lock.json
       - run: pip install -r requirements.txt
-      - run: python adventureworks.py
+      - run: python -m backend.adventureworks
       - run: npm ci --prefix dashboard
       - run: npm run build --prefix dashboard
-      - run: python -m unittest -v test_simulate integration_erp integration_graph integration_agent integration_impact integration_recovery integration_approval
-      - run: python test_approval_ui.py
+      - run: python -m unittest -v tests.test_simulate tests.integration_erp tests.integration_graph tests.integration_agent tests.integration_impact tests.integration_recovery tests.integration_approval
+      - run: python -m tests.test_approval_ui

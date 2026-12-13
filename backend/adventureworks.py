@@ -4,7 +4,7 @@ from pathlib import Path
 import urllib.request
 from zipfile import ZipFile
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "data" / "adventureworks.zip"
 URL = ("https://github.com/microsoft/sql-server-samples/releases/download/"
        "adventureworks/AdventureWorks-oltp-install-script.zip")

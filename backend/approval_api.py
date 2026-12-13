@@ -9,10 +9,10 @@ from fastapi import FastAPI, HTTPException, Header
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field
 
-import erp
-import recovery_api
-from execution import execute
-from local_pg import HOME
+from backend import erp
+from backend import recovery_api
+from backend.execution import execute
+from backend.local_pg import HOME
 
 KEY = HOME.parent / "reviewer.key"
 

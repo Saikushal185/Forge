@@ -30,7 +30,7 @@ const assert=require('node:assert/strict');
  await click('Execute on copy')
  await page.getByText('Simulated outcomes').waitFor()
  await page.getByRole('status').waitFor({state:'hidden'})
- await page.screenshot({path:'../forge-test-outcomes.png',fullPage:true})
+ await page.screenshot({path:'../reports/forge-test-outcomes.png',fullPage:true})
  await click('Inspect factory copy')
  await page.getByText('Simulation complete',{exact:false}).waitFor()
  assert.notEqual(await page.evaluate(()=>localStorage.forgeRun),r.id)

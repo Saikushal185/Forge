@@ -10,8 +10,8 @@ from fastapi import FastAPI, HTTPException
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
-from local_pg import dsn
-from recovery import Policy, optimize
+from backend.local_pg import dsn
+from backend.recovery import Policy, optimize
 
 
 def connect():

@@ -23,7 +23,7 @@ On day three of the reference run, one pedal unit remains. The next order needs 
 
 Resequencing was the least expensive choice in expectation. In the five-day replay, it moved **11 orders earlier**, delayed none and saved $10. Paying for expedited shipping too would have saved $40 against waiting in that particular replay.
 
-This is a simulated factory. The product catalog comes from [Microsoft AdventureWorks](https://github.com/microsoft/sql-server-samples/tree/master/samples/databases/adventure-works). Orders, messages, fees and arrival weights are synthetic. [Planning inputs and results](recovery_example.json) · [Execution results](execution_validation.json)
+This is a simulated factory. The product catalog comes from [Microsoft AdventureWorks](https://github.com/microsoft/sql-server-samples/tree/master/samples/databases/adventure-works). Orders, messages, fees and arrival weights are synthetic. [Planning inputs and results](reports/recovery_example.json) · [Execution results](reports/execution_validation.json)
 
 ### How it works
 
@@ -33,6 +33,17 @@ This is a simulated factory. The product catalog comes from [Microsoft Adventure
 4. **Decide.** Evaluate eight feasible action combinations under four possible arrival dates. Switch between expected cost, worst cost and maximum regret.
 5. **Verify.** Approve or reject a frozen proposal. Execution and its audit event commit in one transaction. Compare each completion date with waiting.
 
+### Repository guide
+
+| Folder | Contents |
+| --- | --- |
+| [backend](backend/) | Factory simulator, ERP, planning engines and APIs |
+| [dashboard](dashboard/) | React operations dashboard |
+| [scripts](scripts/) | Launchers, demo setup and forecast validation |
+| [tests](tests/) | Simulator, API and browser tests |
+| [reports](reports/) | Reproducible simulation results |
+| [docs](docs/) | Architecture, case study and operating instructions |
+
 ### Run locally
 
 Use Python 3.14, Node.js 24 and PostgreSQL 18 for the tested setup. On Windows, run the following from the checkout. The helper creates an isolated loopback cluster on port 55432 using the installed PostgreSQL binaries.
@@ -40,27 +51,27 @@ Use Python 3.14, Node.js 24 and PostgreSQL 18 for the tested setup. On Windows, 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe adventureworks.py
+.\.venv\Scripts\python.exe -m backend.adventureworks
 npm.cmd ci --prefix dashboard
 npm.cmd run build --prefix dashboard
-.\Start-Forge.ps1
-.\.venv\Scripts\python.exe demo.py
+.\scripts\Start-Forge.ps1
+.\.venv\Scripts\python.exe -m scripts.demo
 ```
 
 Open the link printed by the last command. Each invocation creates a separate day-three run, investigates a sample email and ranks the strategies. **It leaves approval to the reviewer.**
 
-On other systems, set `FORGE_DATABASE_URL` to a dedicated development database with schema creation privileges. Run the same installation steps with the activated virtual environment, then start `python deploy.py` and run `python demo.py` in another terminal. [Setup, local reviewer key and troubleshooting](docs/operations.md)
+On other systems, set `FORGE_DATABASE_URL` to a dedicated development database with schema creation privileges. Run the same installation steps with the activated virtual environment, then start `python -m backend.deploy` and run `python -m scripts.demo` in another terminal. [Setup, local reviewer key and troubleshooting](docs/operations.md)
 
 ### Test the boundary
 
 With PostgreSQL running, execute the following inside the Python environment. Approval tests need permission to create disposable databases. The browser test uses Chrome and the built dashboard.
 
 ```sh
-python -m unittest -v test_simulate integration_erp integration_graph integration_agent integration_impact integration_recovery integration_approval
-python test_approval_ui.py
+python -m unittest -v tests.test_simulate tests.integration_erp tests.integration_graph tests.integration_agent tests.integration_impact tests.integration_recovery tests.integration_approval
+python -m tests.test_approval_ui
 ```
 
-The [forecast test](impact_validation.json) matched 188 of 188 open completion dates across four scenarios with correct supplier estimates. In a fifth run the supplier was two days more optimistic than the simulated outcome. Only **12 of 50** dates matched. The experiment tests scheduling consistency and sensitivity to a wrong input. It cannot establish forecast accuracy at a real factory.
+The [forecast test](reports/impact_validation.json) matched 188 of 188 open completion dates across four scenarios with correct supplier estimates. In a fifth run the supplier was two days more optimistic than the simulated outcome. Only **12 of 50** dates matched. The experiment tests scheduling consistency and sensitivity to a wrong input. It cannot establish forecast accuracy at a real factory.
 
 ### Project guide
 

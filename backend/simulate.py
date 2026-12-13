@@ -5,7 +5,7 @@ from datetime import date, timedelta
 import json
 from random import Random
 
-from adventureworks import ROOT, MODELS, PEDAL, SUPPLIER, catalog
+from backend.adventureworks import ROOT, MODELS, PEDAL, SUPPLIER, catalog
 
 START = date(2027, 1, 4)
 CAPACITY = 20

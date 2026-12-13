@@ -6,12 +6,12 @@ from pathlib import Path
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
-import agent_api
-import erp
-import forge_api
-import impact_api
-from integration_agent import MAIL
-from validate_impact import evaluate
+from backend import agent_api
+from backend import erp
+from backend import forge_api
+from backend import impact_api
+from tests.integration_agent import MAIL
+from scripts.validate_impact import evaluate
 
 
 class ImpactTests(unittest.TestCase):
@@ -71,7 +71,7 @@ class ImpactTests(unittest.TestCase):
                 if actual != claimed:
                     self.assertLess(result["exact_future_dates"], 50)
         if __name__ == "__main__":
-            Path(__file__).with_name("impact_validation.json").write_text(
+            (Path(__file__).resolve().parents[1] / "reports" / "impact_validation.json").write_text(
                 json.dumps(results, indent=2) + "\n", encoding="utf-8")
 
 

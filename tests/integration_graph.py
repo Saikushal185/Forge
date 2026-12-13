@@ -6,9 +6,9 @@ from uuid import uuid4
 import httpx
 from fastapi.testclient import TestClient
 
-import erp
-import forge_api
-from ontology import ChangingRun, extract
+from backend import erp
+from backend import forge_api
+from backend.ontology import ChangingRun, extract
 
 
 class GraphTests(unittest.TestCase):

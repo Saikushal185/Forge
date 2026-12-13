@@ -1,6 +1,6 @@
 # Forge demo transcript
 
-[Watch the three-minute demo](https://saikushal185.github.io/Forge/) · [Download MP4](media/forge.mp4) · [English captions](media/forge.srt)
+[Watch the three-minute demo](https://github.com/Saikushal185/Forge#readme) · [Download MP4](media/forge.mp4) · [English captions](media/forge.srt)
 
 The walkthrough uses screen captures from an isolated Chrome test, edited with animated annotations and a synthetic English voiceover. All approvals shown belong to a disposable test database. No production data or live reviewer credentials appear in the video.
 

@@ -12,7 +12,7 @@ import psycopg
 from psycopg import sql
 from psycopg.conninfo import make_conninfo
 import uvicorn
-from local_pg import dsn
+from backend.local_pg import dsn
 
 
 def run():
@@ -27,7 +27,7 @@ def run():
                 sock.bind(("127.0.0.1",0))
                 port = sock.getsockname()[1]
                 os.environ["FORGE_PORT"] = str(port)
-                import deploy
+                from backend import deploy
                 deploy.approval_api.KEY = Path(folder)/"test.key"
                 server = uvicorn.Server(uvicorn.Config(deploy.app,log_level="error"))
                 thread = threading.Thread(target=server.run,kwargs={"sockets":[sock]},daemon=True)

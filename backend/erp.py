@@ -7,9 +7,9 @@ from psycopg.rows import dict_row
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from adventureworks import ROOT, SUPPLIER, PEDAL
-from local_pg import dsn
-from simulate import scenario, day, tick, PROMISED, DELIVERY
+from backend.adventureworks import ROOT, SUPPLIER, PEDAL
+from backend.local_pg import dsn
+from backend.simulate import scenario, day, tick, PROMISED, DELIVERY
 
 
 def connect():
@@ -19,7 +19,7 @@ def connect():
 @asynccontextmanager
 async def lifespan(app):
     with connect() as db:
-        db.execute((ROOT / "erp.sql").read_text())
+        db.execute((ROOT / "backend" / "erp.sql").read_text())
     yield
 
 

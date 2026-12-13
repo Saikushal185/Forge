@@ -30,7 +30,7 @@ It makes the same incident repeatable and lets me observe what would happen if t
 
 The task is narrow. Two dates can refer to an old promise, a revised arrival or dispatch. A small local model makes sentence-level decisions easy to inspect and avoids sending email content out of the app. It uses 50 synthetic phrases and strict rules. There is no representative held-out mailbox benchmark. I would test a structured-output LLM on anonymized, labeled messages if coverage proved inadequate. Both approaches would still need PO validation and an abstention path.
 
-**Show** [classifier](../investigate.py) and [negative tests](../integration_agent.py).
+**Show** [classifier](../backend/investigate.py) and [negative tests](../tests/integration_agent.py).
 
 ### Why store a graph in PostgreSQL?
 
@@ -48,7 +48,7 @@ There are three binary choices in the demo, giving eight combinations. I can rep
 
 The treatment branch, ERP postings and execution event share one transaction. The rollback test deliberately fails the audit write and verifies that no branch remains. Concurrent requests serialize on the decision row. An external ERP call would cross that transaction boundary. I would add an outbox, a stable remote idempotency key, retries and reconciliation for unknown results.
 
-**Show** [execution](../execution.py) and [rollback and concurrency tests](../integration_approval.py).
+**Show** [execution](../backend/execution.py) and [rollback and concurrency tests](../tests/integration_approval.py).
 
 ### How would you handle a client who disagrees with the recommendation?
 

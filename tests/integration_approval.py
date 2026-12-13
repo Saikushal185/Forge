@@ -14,9 +14,9 @@ from psycopg import sql
 from psycopg.conninfo import make_conninfo
 from fastapi.testclient import TestClient
 
-import approval_api, erp, agent_api, forge_api, impact_api, recovery_api
-from integration_agent import MAIL
-from local_pg import dsn
+from backend import approval_api, erp, agent_api, forge_api, impact_api, recovery_api
+from tests.integration_agent import MAIL
+from backend.local_pg import dsn
 
 
 class ApprovalTests(TestCase):
@@ -87,7 +87,7 @@ class ApprovalTests(TestCase):
                              earlier=result["earlier"],later=result["later"],savings_cents=result["savings_cents"]))
         self.assertEqual(self.source.get(self.path).json()["elapsed"],3)
         if __name__=="__main__":
-            Path(__file__).with_name("execution_validation.json").write_text(json.dumps(rows,indent=2)+"\n")
+            (Path(__file__).resolve().parents[1] / "reports" / "execution_validation.json").write_text(json.dumps(rows,indent=2)+"\n")
 
     def test_rejection_and_stale(self):
         self.factory()

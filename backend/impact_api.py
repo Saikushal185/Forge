@@ -9,8 +9,8 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from fastapi import FastAPI, HTTPException, Query
 
-from impact import forecast
-from local_pg import dsn
+from backend.impact import forecast
+from backend.local_pg import dsn
 
 
 def connect():

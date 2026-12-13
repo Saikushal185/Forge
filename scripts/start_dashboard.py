@@ -8,9 +8,9 @@ import sys
 import time
 import urllib.request
 
-from local_pg import main as start_database, PORT
+from backend.local_pg import main as start_database, PORT
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def listening(port):
@@ -30,7 +30,7 @@ def main():
         start_database("start")
     services = {}
     for port, module in enumerate(("erp", "forge_api", "agent_api", "impact_api", "recovery_api", "approval_api"), 8042):
-        services[port] = ([sys.executable, "-m", "uvicorn", module+":app",
+        services[port] = ([sys.executable, "-m", "uvicorn", "backend."+module+":app",
                            "--host", "127.0.0.1", "--port", str(port)], ROOT)
     services[5173] = ([node, str(vite)], ROOT / "dashboard")
     children = {}

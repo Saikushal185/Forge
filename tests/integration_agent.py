@@ -3,10 +3,10 @@ import unittest
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
-import agent_api
-import erp
-import forge_api
-from investigate import classify, decide, parse
+from backend import agent_api
+from backend import erp
+from backend import forge_api
+from backend.investigate import classify, decide, parse
 
 MAIL = """From: Greenwood Athletic Company <shipping@vendor1506.example>
 Date: 2027-01-04

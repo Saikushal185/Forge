@@ -9,8 +9,8 @@ from fastapi import FastAPI, HTTPException, Query
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
-from local_pg import dsn
-from ontology import ChangingRun, extract, trace
+from backend.local_pg import dsn
+from backend.ontology import ChangingRun, extract, trace
 
 
 def connect():

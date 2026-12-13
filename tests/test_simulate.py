@@ -1,6 +1,6 @@
 import unittest
 
-from simulate import (CAPACITY, DELIVERY, PEDAL, PROMISED, catalog, compare,
+from backend.simulate import (CAPACITY, DELIVERY, PEDAL, PROMISED, catalog, compare,
                       day, orders_for, simulate)
 
 

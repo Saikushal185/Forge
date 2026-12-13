@@ -8,14 +8,14 @@ from uuid import uuid4
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-import agent_api
-import erp
-import forge_api
-import impact_api
-import recovery_api
-from integration_agent import MAIL
-from recovery import Case, Policy, dispatch, optimize
-from simulate import scenario, simulate
+from backend import agent_api
+from backend import erp
+from backend import forge_api
+from backend import impact_api
+from backend import recovery_api
+from tests.integration_agent import MAIL
+from backend.recovery import Case, Policy, dispatch, optimize
+from backend.simulate import scenario, simulate
 
 
 class PlanningTests(unittest.TestCase):

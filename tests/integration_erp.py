@@ -5,8 +5,8 @@ from concurrent.futures import ThreadPoolExecutor
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
-from erp import app, connect
-from simulate import scenario, simulate
+from backend.erp import app, connect
+from backend.simulate import scenario, simulate
 
 
 class ERPTests(unittest.TestCase):

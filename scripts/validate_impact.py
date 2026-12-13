@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import httpx
-import simulate
+from backend import simulate
 
 
 def evaluate(prediction, seed, actual_delay):
