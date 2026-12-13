@@ -4,7 +4,9 @@
 
 Forge turns a supplier email into a production decision. It verifies the claim against a mock ERP, forecasts which orders will miss their deadlines, ranks recovery strategies under uncertain delivery dates and measures the approved action on a factory copy.
 
-[**Watch the three-minute demo**](https://saikushal185.github.io/Forge/) · [Engineering case study](docs/case-study.md) · [Architecture](docs/architecture.md) · [Run locally](#run-locally)
+[**Watch the three-minute demo**](https://saikushal185.github.io/Forge/) · [Download MP4](https://github.com/Saikushal185/Forge/releases/download/v1.0.0/forge.mp4) · [Engineering case study](docs/case-study.md) · [Architecture](docs/architecture.md) · [Run locally](#run-locally)
+
+[![Forge checks](https://github.com/Saikushal185/Forge/actions/workflows/check.yml/badge.svg)](https://github.com/Saikushal185/Forge/actions/workflows/check.yml)
 
 [![Forge overview showing the interrupted production schedule, 38 open orders and a five-day supplier delay](docs/media/overview.png)](https://saikushal185.github.io/Forge/)
 
