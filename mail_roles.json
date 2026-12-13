@@ -1,0 +1,60 @@
+{
+  "arrival": [
+    "Expect delivery on DATE",
+    "We expect your order to arrive on DATE",
+    "The new delivery date is DATE",
+    "Our revised arrival date is DATE",
+    "Delivery has been rescheduled for DATE",
+    "Goods will arrive by DATE",
+    "Your items are now due to arrive on DATE",
+    "The shipment will reach your warehouse on DATE",
+    "We can deliver on DATE",
+    "Updated ETA DATE",
+    "Arrival is now expected on DATE",
+    "Delivery is now scheduled for DATE",
+    "The delivery has been postponed until DATE",
+    "We now anticipate delivery on DATE",
+    "The order is due on DATE",
+    "We confirm delivery on DATE"
+  ],
+  "original": [
+    "Original delivery date DATE",
+    "Our previous estimate was DATE",
+    "Earlier ETA DATE",
+    "The scheduled arrival was DATE",
+    "We originally promised delivery on DATE",
+    "Previously expected on DATE",
+    "The initial delivery date was DATE",
+    "The original arrival estimate was DATE",
+    "The original due date was DATE",
+    "Delivery was originally planned for DATE"
+  ],
+  "dispatch": [
+    "We will dispatch on DATE",
+    "Expected dispatch date DATE",
+    "The shipment leaves on DATE",
+    "Goods will ship on DATE",
+    "We plan to ship by DATE",
+    "The new shipping date is DATE",
+    "Ship date DATE",
+    "Collection planned for DATE",
+    "We can dispatch on DATE",
+    "We expect the order to ship on DATE",
+    "Your order ships on DATE",
+    "The shipment departed on DATE"
+  ],
+  "other": [
+    "Payment due DATE",
+    "The invoice was issued on DATE",
+    "Our office is closed until DATE",
+    "Please reply by DATE",
+    "Order placed on DATE",
+    "The payment deadline is DATE",
+    "Contact us on DATE",
+    "Meeting scheduled for DATE",
+    "Please confirm by DATE",
+    "The contract expires on DATE",
+    "Your balance is due on DATE",
+    "We received the request on DATE"
+  ]
+}

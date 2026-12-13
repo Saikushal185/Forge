@@ -1,0 +1,10 @@
+data/
+runs/
+__pycache__/
+.venv/
+
+.studio/
+.env*
+*.key
+*.log
+forge-*.png

@@ -1,0 +1,423 @@
+[
+  {
+    "seed": 42,
+    "actual_delay": 5,
+    "elapsed": 3,
+    "forecast_orders": 38,
+    "exact_future_dates": 38,
+    "wrong_newly_late_ids": [],
+    "order_errors": [],
+    "daily_errors": {
+      "baseline": [],
+      "incident": []
+    },
+    "summary_errors": {},
+    "actual": {
+      "seed": 42,
+      "delay_days": 5,
+      "orders": 50,
+      "baseline_late": 0,
+      "incident_late": 38,
+      "newly_late": 38,
+      "added_late_order_days": 167,
+      "slipped": 38,
+      "blocked_days": 5
+    },
+    "match": true,
+    "reported_delay": 5
+  },
+  {
+    "seed": 7,
+    "actual_delay": 1,
+    "elapsed": 0,
+    "forecast_orders": 50,
+    "exact_future_dates": 50,
+    "wrong_newly_late_ids": [],
+    "order_errors": [],
+    "daily_errors": {
+      "baseline": [],
+      "incident": []
+    },
+    "summary_errors": {},
+    "actual": {
+      "seed": 7,
+      "delay_days": 1,
+      "orders": 50,
+      "baseline_late": 0,
+      "incident_late": 6,
+      "newly_late": 6,
+      "added_late_order_days": 6,
+      "slipped": 37,
+      "blocked_days": 1
+    },
+    "match": true,
+    "reported_delay": 1
+  },
+  {
+    "seed": 17,
+    "actual_delay": 2,
+    "elapsed": 0,
+    "forecast_orders": 50,
+    "exact_future_dates": 50,
+    "wrong_newly_late_ids": [],
+    "order_errors": [],
+    "daily_errors": {
+      "baseline": [],
+      "incident": []
+    },
+    "summary_errors": {},
+    "actual": {
+      "seed": 17,
+      "delay_days": 2,
+      "orders": 50,
+      "baseline_late": 0,
+      "incident_late": 39,
+      "newly_late": 39,
+      "added_late_order_days": 60,
+      "slipped": 39,
+      "blocked_days": 2
+    },
+    "match": true,
+    "reported_delay": 2
+  },
+  {
+    "seed": 93,
+    "actual_delay": 8,
+    "elapsed": 0,
+    "forecast_orders": 50,
+    "exact_future_dates": 50,
+    "wrong_newly_late_ids": [],
+    "order_errors": [],
+    "daily_errors": {
+      "baseline": [],
+      "incident": []
+    },
+    "summary_errors": {},
+    "actual": {
+      "seed": 93,
+      "delay_days": 8,
+      "orders": 50,
+      "baseline_late": 0,
+      "incident_late": 38,
+      "newly_late": 38,
+      "added_late_order_days": 262,
+      "slipped": 38,
+      "blocked_days": 8
+    },
+    "match": true,
+    "reported_delay": 8
+  },
+  {
+    "seed": 42,
+    "actual_delay": 5,
+    "elapsed": 0,
+    "forecast_orders": 50,
+    "exact_future_dates": 12,
+    "wrong_newly_late_ids": [],
+    "order_errors": [
+      {
+        "order": "SO-1013",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1014",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1015",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1016",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1017",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1018",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1019",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1020",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1021",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1022",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1023",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1024",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1025",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1026",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1027",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1028",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1029",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1030",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1031",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1032",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1033",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1034",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1035",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1036",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1037",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1038",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1039",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1040",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1041",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1042",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1043",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1044",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1045",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1046",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1047",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1048",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1049",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      },
+      {
+        "order": "SO-1050",
+        "fields": [
+          "incident",
+          "added_late_days"
+        ]
+      }
+    ],
+    "daily_errors": {
+      "baseline": [],
+      "incident": [
+        "2027-01-09",
+        "2027-01-10",
+        "2027-01-11",
+        "2027-01-13",
+        "2027-01-14",
+        "2027-01-15",
+        "2027-01-16",
+        "2027-01-17",
+        "2027-01-18"
+      ]
+    },
+    "summary_errors": {
+      "added_late_order_days": {
+        "predicted": 91,
+        "actual": 167
+      },
+      "blocked_days": {
+        "predicted": 3,
+        "actual": 5
+      }
+    },
+    "actual": {
+      "seed": 42,
+      "delay_days": 5,
+      "orders": 50,
+      "baseline_late": 0,
+      "incident_late": 38,
+      "newly_late": 38,
+      "added_late_order_days": 167,
+      "slipped": 38,
+      "blocked_days": 5
+    },
+    "match": false,
+    "reported_delay": 3
+  }
+]

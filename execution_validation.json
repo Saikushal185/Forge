@@ -1,0 +1,162 @@
+[
+  {
+    "strategy": "resequence",
+    "actual": {
+      "finish": "2027-01-17",
+      "cost_cents": 81000,
+      "late_orders": 38,
+      "blocked_days": 4,
+      "future_late_order_days": 152
+    },
+    "wait": {
+      "finish": "2027-01-18",
+      "cost_cents": 82000,
+      "late_orders": 38,
+      "blocked_days": 4,
+      "future_late_order_days": 164
+    },
+    "earlier": 11,
+    "later": 0,
+    "savings_cents": 1000
+  },
+  {
+    "strategy": "expedite+resequence",
+    "actual": {
+      "finish": "2027-01-15",
+      "cost_cents": 78000,
+      "late_orders": 38,
+      "blocked_days": 2,
+      "future_late_order_days": 76
+    },
+    "wait": {
+      "finish": "2027-01-18",
+      "cost_cents": 82000,
+      "late_orders": 38,
+      "blocked_days": 4,
+      "future_late_order_days": 164
+    },
+    "earlier": 38,
+    "later": 0,
+    "savings_cents": 4000
+  },
+  {
+    "strategy": "wait",
+    "actual": {
+      "finish": "2027-01-18",
+      "cost_cents": 82000,
+      "late_orders": 38,
+      "blocked_days": 4,
+      "future_late_order_days": 164
+    },
+    "wait": {
+      "finish": "2027-01-18",
+      "cost_cents": 82000,
+      "late_orders": 38,
+      "blocked_days": 4,
+      "future_late_order_days": 164
+    },
+    "earlier": 0,
+    "later": 0,
+    "savings_cents": 0
+  },
+  {
+    "strategy": "expedite",
+    "actual": {
+      "finish": "2027-01-16",
+      "cost_cents": 79000,
+      "late_orders": 38,
+      "blocked_days": 2,
+      "future_late_order_days": 88
+    },
+    "wait": {
+      "finish": "2027-01-18",
+      "cost_cents": 82000,
+      "late_orders": 38,
+      "blocked_days": 4,
+      "future_late_order_days": 164
+    },
+    "earlier": 38,
+    "later": 0,
+    "savings_cents": 3000
+  },
+  {
+    "strategy": "backup-1658+resequence",
+    "actual": {
+      "finish": "2027-01-17",
+      "cost_cents": 482866,
+      "late_orders": 38,
+      "blocked_days": 4,
+      "future_late_order_days": 152
+    },
+    "wait": {
+      "finish": "2027-01-18",
+      "cost_cents": 82000,
+      "late_orders": 38,
+      "blocked_days": 4,
+      "future_late_order_days": 164
+    },
+    "earlier": 11,
+    "later": 0,
+    "savings_cents": -400866
+  },
+  {
+    "strategy": "backup-1658",
+    "actual": {
+      "finish": "2027-01-18",
+      "cost_cents": 483866,
+      "late_orders": 38,
+      "blocked_days": 4,
+      "future_late_order_days": 164
+    },
+    "wait": {
+      "finish": "2027-01-18",
+      "cost_cents": 82000,
+      "late_orders": 38,
+      "blocked_days": 4,
+      "future_late_order_days": 164
+    },
+    "earlier": 0,
+    "later": 0,
+    "savings_cents": -401866
+  },
+  {
+    "strategy": "backup-1658+expedite+resequence",
+    "actual": {
+      "finish": "2027-01-15",
+      "cost_cents": 479866,
+      "late_orders": 38,
+      "blocked_days": 2,
+      "future_late_order_days": 76
+    },
+    "wait": {
+      "finish": "2027-01-18",
+      "cost_cents": 82000,
+      "late_orders": 38,
+      "blocked_days": 4,
+      "future_late_order_days": 164
+    },
+    "earlier": 38,
+    "later": 0,
+    "savings_cents": -397866
+  },
+  {
+    "strategy": "backup-1658+expedite",
+    "actual": {
+      "finish": "2027-01-16",
+      "cost_cents": 480866,
+      "late_orders": 38,
+      "blocked_days": 2,
+      "future_late_order_days": 88
+    },
+    "wait": {
+      "finish": "2027-01-18",
+      "cost_cents": 82000,
+      "late_orders": 38,
+      "blocked_days": 4,
+      "future_late_order_days": 164
+    },
+    "earlier": 38,
+    "later": 0,
+    "savings_cents": -398866
+  }
+]
