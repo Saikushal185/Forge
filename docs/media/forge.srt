@@ -1,0 +1,175 @@
+1
+00:00:00,080 --> 00:00:03,561
+A supplier reports a five-day delay. Should a factory pay
+
+2
+00:00:03,561 --> 00:00:06,478
+for faster shipping, or change the production schedule?
+
+3
+00:00:06,830 --> 00:00:10,253
+Forge is a manufacturing simulation. On day three,
+
+4
+00:00:10,253 --> 00:00:14,999
+Apex Cycles has built 39 bikes. Then the production line stops.
+
+5
+00:00:15,330 --> 00:00:18,959
+The production log shows why. Just one pedal unit remains.
+
+6
+00:00:18,959 --> 00:00:22,342
+The next order needs three, and orders ship whole.
+
+7
+00:00:22,663 --> 00:00:26,347
+The supplier expects 200 units on January 11th.
+
+8
+00:00:26,347 --> 00:00:29,691
+The purchase order still promises January 6th.
+
+9
+00:00:30,038 --> 00:00:34,200
+A local classifier separates the revised arrival from the original date.
+
+10
+00:00:34,200 --> 00:00:38,098
+Rules check the sender, part and quantity against the ERP.
+
+11
+00:00:38,455 --> 00:00:41,727
+Follow the purchase order into the dependency graph.
+
+12
+00:00:41,727 --> 00:00:46,265
+One link identifies the vendor. The other leads to component 935.
+
+13
+00:00:46,580 --> 00:00:50,483
+Five bicycle models use this same pedal. Together,
+
+14
+00:00:50,483 --> 00:00:55,890
+open orders need 135 units. That leaves a shortfall of 134.
+
+15
+00:00:56,247 --> 00:01:00,222
+From a product, follow each request back to a customer order.
+
+16
+00:01:00,222 --> 00:01:03,604
+That gives us exposure. Which deadlines will actually slip?
+
+17
+00:01:03,955 --> 00:01:08,172
+The forecast reads a frozen ERP snapshot and the supplier claim.
+
+18
+00:01:08,172 --> 00:01:11,752
+Only the evaluator sees what the simulator actually delivered.
+
+19
+00:01:12,080 --> 00:01:15,300
+The dashed line shows production with an on-time delivery.
+
+20
+00:01:15,300 --> 00:01:19,299
+The purple line shows the delayed schedule, with five blocked days.
+
+21
+00:01:19,622 --> 00:01:23,382
+The engine respects the daily limit of 20 bikes.
+
+22
+00:01:23,382 --> 00:01:28,043
+It projects 38 newly late orders and 167 additional late order-days.
+
+23
+00:01:28,413 --> 00:01:32,165
+Take order 1013. It needs three bikes. Its completion
+
+24
+00:01:32,165 --> 00:01:36,416
+moves from January 6th to January 11th, five days late.
+
+25
+00:01:36,747 --> 00:01:41,303
+With accurate arrival dates, all 188 remaining completion dates matched
+
+26
+00:01:41,303 --> 00:01:45,959
+across four runs. A two-day supplier error changed 38 predictions.
+
+27
+00:01:46,288 --> 00:01:50,422
+That sensitivity matters. Forge compares eight recovery strategies across
+
+28
+00:01:50,422 --> 00:01:54,655
+four possible delivery dates. The scenario weights are assumptions.
+
+29
+00:01:54,997 --> 00:01:59,215
+Waiting costs 1,086 dollars on average. Resequencing costs ten
+
+30
+00:01:59,215 --> 00:02:03,533
+dollars less, by fitting smaller jobs into unused capacity.
+
+31
+00:02:03,872 --> 00:02:06,889
+Change the objective to minimize worst-case cost.
+
+32
+00:02:06,889 --> 00:02:10,415
+Now the planner recommends expediting and resequencing together.
+
+33
+00:02:10,747 --> 00:02:13,316
+For this test, we'll choose resequencing alone.
+
+34
+00:02:13,316 --> 00:02:17,363
+The request locks the policy and its fifty-dollar fee for review.
+
+35
+00:02:17,705 --> 00:02:21,615
+A reviewer can reject the request or approve it with a note.
+
+36
+00:02:21,615 --> 00:02:24,687
+A stale plan cannot run after the factory advances.
+
+37
+00:02:25,038 --> 00:02:29,767
+Here, an automated test supplies the approval. Execution runs on a copy,
+
+38
+00:02:29,767 --> 00:02:32,312
+preserving the original factory for comparison.
+
+39
+00:02:32,622 --> 00:02:35,529
+Both schedules face the same simulated delivery.
+
+40
+00:02:35,529 --> 00:02:40,108
+Resequencing finishes eleven orders earlier, and delays none of the others.
+
+41
+00:02:40,455 --> 00:02:45,297
+From the decision point, late order-days fall from 164 to 152.
+
+42
+00:02:45,297 --> 00:02:49,388
+After the fee, the simulated saving is ten dollars.
+
+43
+00:02:49,747 --> 00:02:54,073
+With hindsight, adding expedited shipping saved forty dollars. Before delivery,
+
+44
+00:02:54,073 --> 00:02:59,750
+resequencing had the lowest expected cost. Forge records both sides of that decision.

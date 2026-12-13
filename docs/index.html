@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forge · A manufacturing decision in three minutes</title>
+<meta name="description" content="Follow one late shipment through Forge, from supplier evidence to a measured recovery on a simulated factory copy.">
+<meta property="og:image" content="https://saikushal185.github.io/Forge/media/overview.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8fc;color:#171934;font:16px/1.55 system-ui,sans-serif}main,header,footer{width:min(1230px,92vw);margin:auto}header,footer,.row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}header{padding:23px 0;border-bottom:1px solid #dfe1ed}strong{font-size:25px;letter-spacing:-1px;display:flex;gap:9px;align-items:center;margin-right:auto}a{color:#453cca;text-decoration:none;font-size:14px;font-weight:600}a:hover{text-decoration:underline}h1{font-size:clamp(31px,4.1vw,56px);letter-spacing:-.05em;line-height:1.12;margin:32px 0 12px}p{margin:0 0 26px;color:#596279}section{display:grid;grid-template-columns:minmax(0,1fr) 276px;gap:21px}video{width:100%;border-radius:14px;overflow:hidden;display:block;background:#101329;aspect-ratio:16/9;box-shadow:0 8px 30px #22245112}nav{border:1px solid #e1e3ef;background:white;padding:18px 12px;border-radius:14px;align-self:start}h2{margin:0 10px 12px;font-size:17px;letter-spacing:-.4px}button{display:flex;gap:12px;width:100%;align-items:center;border:none;background:white;border-radius:8px;padding:13px 9px;color:#40485d;cursor:pointer;font:500 14px system-ui;text-align:left}button span{font-size:12px;font-variant-numeric:tabular-nums;color:#626a89}button:hover,button[aria-current=true]{background:#efefff;color:#463acb}.row{margin:18px 0 33px}footer{padding:22px 0;border-top:1px solid #e1e3ef;color:#656978;font-size:13px}footer b{margin-right:auto;color:#191c37}@media(max-width:920px){section{grid-template-columns:1fr}nav{display:grid;grid-template-columns:repeat(2,1fr)}h2{grid-column:1/-1}button{padding:10px;font-size:13px}header{gap:14px}header a{font-size:13px}.row{margin-bottom:0}}@media(max-width:530px){nav{grid-template-columns:1fr}header strong{width:100%}h1{margin-top:22px}p{font-size:14px}}
+</style>
+</head>
+<body>
+<header><strong><svg aria-hidden="true" width="30" height="30" viewBox="0 0 36 36"><path fill="#5a50ea" d="M3 3h32l-6 8H3zm0 11h24l-6 8H3zm0 11h15L3 35z"/></svg>Forge</strong>
+<a href="https://github.com/Saikushal185/Forge/blob/main/docs/case-study.md">Case study</a>
+<a href="https://github.com/Saikushal185/Forge/blob/main/docs/architecture.md">Architecture</a>
+<a href="https://github.com/Saikushal185/Forge">GitHub ↗</a></header>
+<main>
+<h1>One late shipment. Eight recovery plans.</h1>
+<p>Should a bicycle factory pay for faster shipping or change the production queue? Follow the decision in a three-minute simulation.</p>
+<section><div><video id="demo" aria-label="Forge demonstration with narration and on-screen captions" poster="media/poster.jpg" playsinline controls preload="metadata" src="media/forge.mp4"></video>
+<div class="row"><a href="media/forge.mp4" download>Download MP4 ↓</a><a href="media/forge.srt" download>Captions ↓</a><a href="https://github.com/Saikushal185/Forge/blob/main/docs/demo.md">Transcript</a></div></div>
+<nav aria-label="Video chapters"><h2>Chapters</h2>
+<button data-t="0"><span>0:00</span>The factory stops</button>
+<button data-t="22.58"><span>0:23</span>Verify the supplier email</button>
+<button data-t="38.38"><span>0:38</span>Trace the missing part</button>
+<button data-t="63.88"><span>1:04</span>Forecast the disruption</button>
+<button data-t="96.67"><span>1:37</span>Test an incorrect ETA</button>
+<button data-t="106.21"><span>1:46</span>Compare recovery plans</button>
+<button data-t="130.67"><span>2:11</span>Review and execute</button>
+<button data-t="152.54"><span>2:33</span>Measure the outcome</button>
+</nav></section>
+</main>
+<footer><b>Sai Kushal</b>Simulated operations and illustrative costs · English voiceover and captions</footer>
+<script>
+const video=document.querySelector('video'), buttons=[...document.querySelectorAll('button')];
+function mark(){const index=buttons.findLastIndex(b=>+b.dataset.t<=video.currentTime); buttons.forEach((b,i)=>b.setAttribute('aria-current',String(index===i)))}
+buttons.forEach(b=>b.onclick=()=>{video.currentTime=+b.dataset.t;video.play();mark()});
+video.addEventListener('timeupdate',mark);mark();
+</script>
+</body></html>
