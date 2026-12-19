@@ -11,7 +11,6 @@ import {
   ChevronRight,
   ChevronDown,
   RefreshCw,
-  Factory,
   CalendarDays,
   X,
   Activity,
@@ -149,21 +148,12 @@ function App() {
             <X />
           </button>
         </div>
-        <div className="plant">
-          <span className="square">
-            <Factory />
-          </span>
-          <div>
-            <b>Apex Cycles</b>
-            <small>Manufacturing</small>
-          </div>
-        </div>
         <nav>
           {pages.map(([key, name, Icon], i) => (
             <React.Fragment key={key}>
               {(i === 0 || i === 3) && (
                 <div className="navtitle">
-                  {i === 0 ? "Workspace" : "Planning"}
+                  {i === 0 ? "Operations" : "Planning"}
                 </div>
               )}
               <a
@@ -188,7 +178,7 @@ function App() {
             <span>AC</span>
             <div>
               <b>Apex Cycles</b>
-              <small>Operations team</small>
+              <small>Manufacturing team</small>
             </div>
           </div>
         </footer>
@@ -208,7 +198,7 @@ function App() {
           </button>
           <i />
           <span className="crumb">
-            Workspace
+            Apex Cycles
             <ChevronRight />
           </span>
           <b>{label}</b>

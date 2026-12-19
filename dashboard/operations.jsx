@@ -1,9 +1,5 @@
 import React, { useState } from "react";
 import {
-  Boxes,
-  PackageCheck,
-  Clock3,
-  TriangleAlert,
   ArrowUpRight,
   ArrowRight,
   Truck,
@@ -11,9 +7,6 @@ import {
   ChevronLeft,
   Search,
   Download,
-  CalendarClock,
-  Factory,
-  Timer,
   ChartNoAxesCombined,
 } from "lucide-react";
 import { date, api, group } from "./api";
@@ -21,14 +14,9 @@ import { date, api, group } from "./api";
 export function Metrics({ items }) {
   return (
     <div className="metrics">
-      {items.map(([title, value, note, Icon, tone]) => (
-        <article className="card metric" key={title}>
-          <div className="between">
-            <b>{title}</b>
-            <span className={"square " + tone}>
-              <Icon />
-            </span>
-          </div>
+      {items.map(([title, value, note]) => (
+        <article className="metric" key={title}>
+          <b>{title}</b>
           <strong>{value}</strong>
           <small>{note}</small>
         </article>
@@ -45,6 +33,7 @@ export function Chart({ data }) {
         ...d,
         incident_bikes: days[i]?.bikes_built ?? d.incident_bikes,
         actual: !!days[i],
+        blocked: days[i] ? !!days[i].blocked_part : d.blocked,
       }))
     : days.map((d) => ({
         ...d,
@@ -57,12 +46,17 @@ export function Chart({ data }) {
     h = 212,
     x = (i) => 34 + ((w - 55) * i) / Math.max(n - 1, 1),
     y = (v) => h - 9 * v;
+  const tickStep = Math.max(1, Math.ceil(n / 8));
   const path = (k) =>
     daily.map((d, i) => (i ? "L" : "M") + x(i) + " " + y(d[k])).join(" ");
-  const first = daily.findIndex((d) => d.blocked),
-    last = daily.findLastIndex((d) => d.blocked);
-  const left = Math.max(34, x(first - 0.5)),
-    right = Math.min(w - 21, x(last + 0.5));
+  const stops = [];
+  daily.forEach((day, i) => {
+    if (!day.blocked) return;
+    if (daily[i - 1]?.blocked) stops.at(-1).end = i;
+    else stops.push({ start: i, end: i });
+  });
+  const showDelay = !p || mode !== "base";
+  const showBase = p && mode !== "forecast";
   const mark = hover !== null ? daily[hover] : null;
   return (
     <section className="card chart">
@@ -82,13 +76,13 @@ export function Chart({ data }) {
         )}
       </div>
       <div className="legend">
-        {mode !== "base" && (
+        {showDelay && (
           <span>
             <i />
             {p ? "With delay" : "Actual"}
           </span>
         )}
-        {p && mode !== "forecast" && (
+        {showBase && (
           <span>
             <i className="dash" />
             Baseline
@@ -102,16 +96,90 @@ export function Chart({ data }) {
         <div className="plot">
           <svg
             viewBox="0 0 650 249"
-            role="img"
-            aria-label="Bikes produced per day, including projected production"
+            role="group"
+            tabIndex={0}
+            onBlur={() => setHover(null)}
+            onFocus={() => setHover(0)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setHover(null);
+              if (!["ArrowRight", "ArrowLeft"].includes(event.key)) return;
+              event.preventDefault();
+              setHover(
+                Math.max(
+                  0,
+                  Math.min(
+                    n - 1,
+                    (hover ?? 0) + (event.key === "ArrowRight" ? 1 : -1),
+                  ),
+                ),
+              );
+            }}
+            aria-label="Daily production in bikes. Use left and right arrows to inspect dates."
             onMouseLeave={() => setHover(null)}
           >
             <defs>
-              <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-                <stop stopColor="#665aff" stopOpacity=".19" />
-                <stop offset="1" stopColor="#665aff" stopOpacity=".018" />
-              </linearGradient>
+              <pattern
+                id="stop-lines"
+                patternUnits="userSpaceOnUse"
+                width="8"
+                height="8"
+              >
+                <path
+                  d="M0 8L8 0"
+                  stroke="#ebbb78"
+                  strokeWidth="1"
+                  opacity=".42"
+                />
+              </pattern>
             </defs>
+            {showDelay &&
+              stops.map(({ start, end }) => {
+                const left = Math.max(34, x(start - 0.5));
+                const right = Math.min(w - 21, x(end + 0.5));
+                const label =
+                  date(daily[start].date) +
+                  (start === end ? "" : " – " + date(daily[end].date));
+                return (
+                  <g key={start}>
+                    <rect
+                      x={left}
+                      y="24"
+                      width={right - left}
+                      height="188"
+                      fill="#fff8eb"
+                    />
+                    <rect
+                      x={left}
+                      y="24"
+                      width={right - left}
+                      height="188"
+                      fill="url(#stop-lines)"
+                    />
+                    <path
+                      d={"M" + left + " 24H" + right}
+                      stroke="#cf851f"
+                      strokeWidth="2"
+                    />
+                    {right - left > 82 && (
+                      <text
+                        x={(left + right) / 2}
+                        y="15"
+                        textAnchor="middle"
+                        className="delayText"
+                      >
+                        {right - left > 174 ? (
+                          <>
+                            <tspan className="wideLabel">Blocked · </tspan>
+                            {label}
+                          </>
+                        ) : (
+                          "Blocked"
+                        )}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
             {[0, 5, 10, 15, 20].map((v) => (
               <g key={v}>
                 <text x="21" textAnchor="end" y={y(v) + 4}>
@@ -124,67 +192,44 @@ export function Chart({ data }) {
                 />
               </g>
             ))}
-            {first >= 0 && mode !== "base" && (
-              <g>
-                <rect
-                  x={left}
-                  y="22"
-                  width={right - left}
-                  height="190"
-                  fill="#fff4e9"
-                  opacity=".85"
-                />
-                {right - left > 85 && (
-                  <text
-                    x={(left + right) / 2}
-                    y="13"
-                    className="delayText"
-                    textAnchor="middle"
-                  >
-                    Blocked
-                  </text>
-                )}
-              </g>
-            )}
-            {mode !== "base" && (
-              <path
-                d={path("incident_bikes") + " L" + x(n - 1) + " 212 L34 212Z"}
-                fill="url(#area)"
-              />
-            )}
-            {mode !== "forecast" && p && (
+            {showBase && (
               <path
                 d={path("baseline_bikes")}
                 fill="none"
-                stroke="#a3aab9"
-                strokeWidth="2.5"
+                stroke="#858d9b"
+                strokeWidth="2"
                 strokeDasharray="6 6"
                 strokeLinejoin="round"
               />
             )}
-            {mode !== "base" && (
+            {showDelay && (
               <path
                 d={path("incident_bikes")}
                 fill="none"
-                stroke="#5a52ed"
+                stroke="var(--accent)"
                 strokeWidth="3"
                 strokeLinejoin="round"
               />
             )}
             {daily.map((d, i) => (
               <g key={d.date}>
-                {i % Math.max(1, Math.ceil(n / 8)) === 0 && (
-                  <text x={x(i)} y="239" textAnchor="middle">
+                {i % tickStep === 0 && (
+                  <text
+                    className={i % (tickStep * 2) ? "minorTick" : ""}
+                    x={x(i)}
+                    y="239"
+                    textAnchor="middle"
+                  >
                     {date(d.date)}
                   </text>
                 )}
-                {mode !== "base" && (n < 35 || hover === i) && (
+                {showDelay && (n < 35 || i % tickStep === 0 || hover === i) && (
                   <circle
                     cx={x(i)}
                     cy={y(d.incident_bikes)}
-                    r={hover === i ? 5 : 3.8}
-                    fill={d.actual ? "#5952ea" : "white"}
-                    stroke="#5952ea"
+                    r={hover === i ? 5 : 3.2}
+                    fill={d.actual ? "var(--accent)" : "white"}
+                    stroke="var(--accent)"
                     strokeWidth="2"
                   />
                 )}
@@ -202,19 +247,32 @@ export function Chart({ data }) {
           {mark && (
             <div
               className="tip"
-              style={{ left: Math.min(71, (hover / n) * 90) + "%" }}
+              aria-live="polite"
+              style={{ left: Math.min(60, (hover / n) * 90) + "%" }}
             >
               <b>{date(mark.date)}</b>
               <br />
-              {mark.actual ? "Actual" : "Projected"} · {mark.incident_bikes}
-              {p && (
+              {showDelay && (
                 <>
-                  <br />
+                  {mark.actual ? "Actual" : "Projected"} · {mark.incident_bikes}
+                  {mark.blocked && " · Blocked"}
+                </>
+              )}
+              {showBase && (
+                <>
+                  {showDelay && <br />}
                   Baseline · {mark.baseline_bikes}
                 </>
               )}
             </div>
           )}
+        </div>
+      )}
+      {p && showDelay && n > 0 && (
+        <div className="chartNotes">
+          <span>Recorded</span>
+          <span>Forecast</span>
+          {stops.length > 0 && <span>Blocked</span>}
         </div>
       )}
     </section>
@@ -225,9 +283,9 @@ function Donut({ data, go }) {
     done = data.orders.filter((o) => o.completed).length,
     late = data.days.at(-1)?.overdue || 0;
   const parts = [
-    ["Open, not overdue", n - done - late, "#6056ee"],
-    ["Completed", done, "#19b496"],
-    ["Overdue", late, "#f59b47"],
+    ["Open, not overdue", n - done - late, "#5550d4"],
+    ["Completed", done, "#85909f"],
+    ["Overdue", late, "#da8c26"],
   ];
   let offset = 0;
   return (
@@ -245,7 +303,7 @@ function Donut({ data, go }) {
       <div className="ring">
         <svg viewBox="0 0 180 180">
           {parts.map(([label, v, color]) => {
-            const length = (v / n) * 100,
+            const length = (v / (n || 1)) * 100,
               start = offset;
             offset += length;
             return (
@@ -256,7 +314,7 @@ function Donut({ data, go }) {
                 r="76"
                 fill="none"
                 stroke={color}
-                strokeWidth="19"
+                strokeWidth="14"
                 pathLength="100"
                 strokeDasharray={
                   Math.max(0, length - (v === n ? 0 : 0.65)) + " 100"
@@ -277,14 +335,14 @@ function Donut({ data, go }) {
           <span style={{ background: color }} />
           {name}
           <b>{v}</b>
-          <small>{Math.round((v / n) * 100)}%</small>
+          <small>{Math.round((v / (n || 1)) * 100)}%</small>
         </div>
       ))}
     </section>
   );
 }
 export function Overview({ data, go, refresh }) {
-  const { orders, days, reports, g, po } = data,
+  const { orders, days, reports, po } = data,
     latest = days.at(-1);
   const incidents = reports.filter(
     (r, i) =>
@@ -294,37 +352,72 @@ export function Overview({ data, go, refresh }) {
   const total = orders.reduce((s, o) => s + o.units, 0);
   return (
     <>
+      <section className="shipments" aria-label="Supplier incidents">
+        {incidents.map(({ id, report: r }) => (
+          <div className="shipment" key={id}>
+            <Truck />
+            <div>
+              <b>{r.erp.component.name}</b>
+              <span className={po.received ? "received" : "delayed"}>
+                {po.received
+                  ? "Received"
+                  : r.change_days +
+                    (r.change_days === 1 ? " day late" : " days late")}
+              </span>
+              <small>
+                {r.erp.supplier.name} · {r.erp.purchase.po}
+              </small>
+            </div>
+            <div className="arrival">
+              <small>Supplier estimate</small>
+              <div>
+                {date(r.erp.purchase.expected)} <ArrowRight />{" "}
+                <b>{date(r.revised_arrival)}</b>
+              </div>
+            </div>
+            <button
+              className="link"
+              onClick={() => {
+                refresh(data.id, id);
+                go("incidents");
+              }}
+            >
+              View incidents <ArrowRight />
+            </button>
+          </div>
+        ))}
+        {!incidents.length && (
+          <div className="shipment">
+            <Truck /> No supplier delays recorded
+            <button className="link" onClick={() => go("incidents")}>
+              View incidents <ArrowRight />
+            </button>
+          </div>
+        )}
+      </section>
       <Metrics
         items={[
           [
             "Bikes produced",
             days.reduce((s, d) => s + d.bikes_built, 0),
             "of " + total + " bikes ordered",
-            Factory,
-            "purple",
           ],
           [
             "Open orders",
             latest?.open_orders ?? orders.length,
             "of " + orders.length + " customer orders",
-            Boxes,
-            "blue",
           ],
           [
             "Overdue orders",
             latest?.overdue ?? 0,
-            "Past the due date",
-            Clock3,
-            "orange",
+            "of " + (latest?.open_orders ?? orders.length) + " open orders",
           ],
           [
             "Blocked days",
             days.filter((d) => d.blocked_part).length,
             data.p
-              ? data.p.summary.blocked_days + " total in delay forecast"
+              ? data.p.summary.blocked_days + " in full forecast"
               : "Observed to date",
-            TriangleAlert,
-            "red",
           ],
         ]}
       />
@@ -332,74 +425,6 @@ export function Overview({ data, go, refresh }) {
         <Chart data={data} />
         <Donut data={data} go={go} />
       </div>
-      <section className="card flush">
-        <div className="between padded">
-          <h2>Supplier incidents</h2>
-          <button className="link" onClick={() => go("incidents")}>
-            View incidents <ArrowRight />
-          </button>
-        </div>
-        {incidents.length ? (
-          <div className="scroll">
-            <table>
-              <thead>
-                <tr>
-                  {[
-                    "Supplier",
-                    "Purchase order",
-                    "Component",
-                    "Delay",
-                    "Status",
-                    "",
-                  ].map((k) => (
-                    <th key={k}>{k}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {incidents.map((r) => (
-                  <tr key={r.id}>
-                    <td>
-                      <div className="inline">
-                        <span className="square neutral">
-                          <Truck />
-                        </span>
-                        <b>{r.report.erp.supplier.name}</b>
-                      </div>
-                    </td>
-                    <td>{r.report.erp.purchase.po}</td>
-                    <td>{r.report.erp.component.name}</td>
-                    <td>
-                      <b className="warm">+{r.report.change_days} days</b>
-                    </td>
-                    <td>
-                      <span
-                        className={"pill " + (po.received ? "green" : "red")}
-                      >
-                        {po.received ? "Received" : "Delayed"}
-                      </span>
-                    </td>
-                    <td>
-                      <button
-                        className="bare"
-                        aria-label="Inspect incident"
-                        onClick={() => {
-                          refresh(data.id, r.id);
-                          go("incidents");
-                        }}
-                      >
-                        <ChevronRight />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          <p className="empty">No supplier delays recorded for this run.</p>
-        )}
-      </section>
     </>
   );
 }
@@ -455,33 +480,17 @@ export function Impact({ data, go }) {
     <>
       <Metrics
         items={[
-          [
-            "Newly late",
-            s.newly_late,
-            "Compared with baseline",
-            CalendarClock,
-            "orange",
-          ],
-          [
-            "Extra order-days",
-            s.added_late_order_days,
-            "Cumulative lateness",
-            Timer,
-            "purple",
-          ],
+          ["Newly late", s.newly_late, "Compared with baseline"],
+          ["Extra order-days", s.added_late_order_days, "Cumulative lateness"],
           [
             "Blocked days",
             s.blocked_days,
             s.forecast_blocked_days + " remaining at forecast",
-            Factory,
-            "red",
           ],
           [
             "Finish delay",
             s.finish_slip_days + " days",
-            "Last order completes " + date(p.daily.at(-1).date),
-            PackageCheck,
-            "blue",
+            "Finish on " + date(p.daily.at(-1).date),
           ],
         ]}
       />
